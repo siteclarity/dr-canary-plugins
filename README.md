@@ -2,6 +2,12 @@
 
 Dr. Canary plugins for AI assistants, published by SCAI LLC.
 
+## How do I independently verify what you just built?
+
+A pricing test passed. A buyer still couldn’t tell when the first report would arrive.
+
+[Use the verification guide](guides/verify-a-release.md) · [Try the Playwright example](examples/pricing/README.md) · [Watch the two visits](https://www.drcanary.com/capabilities/birdfooding/#founder)
+
 ## Plugins
 
 | Plugin | What it does |

@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Playwright passed. Could the buyer decide? | Dr. Canary</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #fafaf7;
+        color: #111110;
+        font:
+          17px/1.5 system-ui,
+          sans-serif;
+      }
+      main,
+      header {
+        width: min(1060px, 89%);
+        margin: auto;
+      }
+      header,
+      .switch,
+      .top,
+      .plan,
+      .result,
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      header {
+        padding: 26px 0;
+        border-bottom: 1px solid #11111025;
+      }
+      header b {
+        font-size: 20px;
+        letter-spacing: -0.045em;
+      }
+      small,
+      .top,
+      .result,
+      header span {
+        font:
+          650 13px/1.5 ui-monospace,
+          monospace;
+      }
+      header span,
+      small {
+        text-transform: uppercase;
+        letter-spacing: 0.045em;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(37px, 5.6vw, 65px);
+        max-width: 16ch;
+        letter-spacing: -0.058em;
+        line-height: 1.04;
+        margin: 18px 0 24px;
+        text-wrap: balance;
+      }
+      mark {
+        background: none;
+        box-shadow: inset 0 -0.22em #ffd60a;
+        color: inherit;
+      }
+      h2 {
+        font-size: 30px;
+        letter-spacing: -0.04em;
+        line-height: 1.12;
+        margin-bottom: 20px;
+      }
+      .stage {
+        display: grid;
+        grid-template-columns: 1fr 1.06fr;
+        gap: 6%;
+        align-items: center;
+        padding: 7% 0;
+      }
+      .stage p {
+        max-width: 39ch;
+      }
+      button {
+        cursor: pointer;
+        font: 650 15px system-ui;
+        color: inherit;
+        background: transparent;
+        border: 0;
+        padding: 12px 18px;
+        border-radius: 30px;
+      }
+      button:hover {
+        box-shadow: inset 0 0 0 1.5px;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #111110;
+        outline-offset: 4px;
+      }
+      .switch {
+        justify-content: start;
+        background: #1111100c;
+        width: fit-content;
+        padding: 4px;
+        gap: 4px;
+        border-radius: 40px;
+        margin: 26px 0 12px;
+      }
+      button[aria-pressed="true"] {
+        background: #ffd60a;
+      }
+      .screen {
+        min-width: 0;
+        box-shadow:
+          0 14px 42px #11111016,
+          0 3px 9px #1111100c;
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+      }
+      .top {
+        background: #111110;
+        color: white;
+        padding: 15px 24px;
+      }
+      .top i {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #ffd60a;
+      }
+      section {
+        padding: clamp(20px, 3vw, 38px);
+      }
+      section[hidden] {
+        display: none;
+      }
+      .plan {
+        border-top: 1px solid #11111022;
+        padding: 12px 0;
+        flex-wrap: wrap;
+      }
+      .plan button {
+        background: #ffd60a;
+        border: 2px solid;
+        padding: 9px 16px;
+      }
+      .plan span {
+        font:
+          600 14px ui-monospace,
+          monospace;
+      }
+      #estimate {
+        margin-top: 18px;
+        padding: 8px 15px;
+        border-left: 4px solid #ffd60a;
+        font-weight: 650;
+      }
+      #back {
+        margin-top: 22px;
+        padding-left: 0;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      #back:hover {
+        box-shadow: none;
+      }
+      .results {
+        padding: 28px 0;
+        border-block: 1px solid #11111025;
+      }
+      .result {
+        margin: 12px 0;
+        font-size: 15px;
+      }
+      .result:before {
+        content: "";
+        flex: 1;
+        order: 1;
+        border-bottom: 2px dotted #11111035;
+      }
+      .result b {
+        order: 2;
+        text-align: right;
+      }
+      .missing {
+        color: #b41b20;
+      }
+      nav {
+        margin: 28px 0;
+        flex-wrap: wrap;
+      }
+      a {
+        color: inherit;
+        font-weight: 650;
+        text-decoration-color: #ffd60a;
+        text-decoration-thickness: 3px;
+        text-underline-offset: 5px;
+      }
+      footer {
+        font-size: 14px;
+        padding-bottom: 36px;
+        color: #555;
+      }
+      @media (max-width: 780px) {
+        .stage {
+          grid-template-columns: 1fr;
+          gap: 20px;
+          padding: 32px 0;
+        }
+        .result {
+          font-size: 13px;
+          gap: 6px;
+        }
+        .result b {
+          max-width: 44%;
+        }
+        header span {
+          font-size: 11px;
+        }
+        .plan {
+          gap: 8px;
+        }
+        .plan button {
+          font-size: 14px;
+          padding: 9px 12px;
+        }
+        .plan span {
+          font-size: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header><b>Dr. Canary</b><span>Offline exercise</span></header>
+    <main>
+      <div class="stage">
+        <div>
+          <small>Playwright + Dr. Canary</small>
+          <h1>Playwright passed. <mark>Could the buyer decide?</mark></h1>
+          <p>
+            Choose a plan. Can you tell when your first report will arrive?
+            Switch versions to see what changed.
+          </p>
+          <div role="group" aria-label="Page version" class="switch">
+            <button id="before" aria-pressed="true">Before</button>
+            <button id="after" aria-pressed="false">After</button>
+          </div>
+        </div>
+        <div class="screen">
+          <div class="top">
+            <span>Example store / <span id="version">Before</span></span
+            ><i></i>
+          </div>
+          <section id="plans" aria-labelledby="choose">
+            <h2 id="choose" tabindex="-1">Choose a plan</h2>
+            <div class="plan">
+              <b>Monthly</b><span>$20/mo</span
+              ><button aria-label="Choose monthly">Choose</button>
+            </div>
+            <div class="plan">
+              <b>Biweekly</b><span>$100/mo</span
+              ><button aria-label="Choose biweekly">Choose</button>
+            </div>
+            <div class="plan">
+              <b>Weekly</b><span>$200/mo</span
+              ><button aria-label="Choose weekly">Choose</button>
+            </div>
+          </section>
+          <section id="setup" aria-labelledby="title" hidden>
+            <h2 id="title" tabindex="-1">Set up your first check</h2>
+            <p id="selected"></p>
+            <p id="estimate" hidden>
+              Example only. First report within 24 hours of setup.
+            </p>
+            <button id="back">Back to plans</button>
+          </section>
+        </div>
+      </div>
+      <div class="results" aria-live="polite">
+        <small>What this example shows</small>
+        <div class="result">Selected plan<b id="receipt">Choose a plan</b></div>
+        <div class="result">Setup screen<b id="reached">Untested</b></div>
+        <div class="result">Delivery estimate<b id="timing">Untested</b></div>
+        <div class="result">Actual delivery<b>Untested</b></div>
+      </div>
+      <nav>
+        <a href="https://www.drcanary.com/capabilities/birdfooding/#founder"
+          >Watch the two visits →</a
+        ><a href="https://www.drcanary.com/mcp/independent-verification/"
+          >Verify your release →</a
+        >
+      </nav>
+      <footer>
+        This fictional store illustrates a real buyer question. The delivery
+        estimate is invented. No live check, purchase or account is involved.
+      </footer>
+    </main>
+    <script>
+      const byId = (id) => document.getElementById(id);
+      function refresh() {
+        const after = byId("after").getAttribute("aria-pressed") === "true";
+        const opened = !byId("setup").hidden;
+        byId("version").textContent = after ? "After" : "Before";
+        byId("estimate").hidden = !after;
+        byId("receipt").textContent = opened
+          ? byId("selected").textContent
+          : "Choose a plan";
+        byId("reached").textContent = opened ? "Reached" : "Untested";
+        byId("timing").textContent = opened
+          ? after
+            ? "Shown"
+            : "Missing"
+          : "Untested";
+        byId("timing").classList.toggle("missing", opened && !after);
+      }
+      for (const id of ["before", "after"]) {
+        byId(id).onclick = () => {
+          for (const option of ["before", "after"])
+            byId(option).setAttribute("aria-pressed", String(option === id));
+          refresh();
+        };
+      }
+      for (const plan of document.querySelectorAll(".plan")) {
+        plan.querySelector("button").onclick = () => {
+          byId("selected").textContent =
+            plan.querySelector("b").textContent +
+            " · " +
+            plan.querySelector("span").textContent;
+          byId("plans").hidden = true;
+          byId("setup").hidden = false;
+          refresh();
+          byId("title").focus();
+        };
+      }
+      byId("back").onclick = () => {
+        byId("setup").hidden = true;
+        byId("plans").hidden = false;
+        refresh();
+        byId("choose").focus();
+      };
+    </script>
+  </body>
+</html>
