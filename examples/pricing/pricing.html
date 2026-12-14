@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Playwright passed. Could the buyer decide? | Dr. Canary</title>
+    <title>All three prices were right. Would you buy? | Dr. Canary</title>
     <style>
       * {
         box-sizing: border-box;
@@ -236,29 +236,141 @@
           font-size: 13px;
         }
       }
+
+      .case {
+        padding: 32px 0 0;
+      }
+      .case p {
+        max-width: 68ch;
+        margin: 12px 0;
+      }
+      .case h2 {
+        max-width: 30ch;
+      }
+      #move {
+        display: block;
+        text-align: left;
+        padding: 10px 0;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      #move:hover {
+        box-shadow: none;
+      }
+      #email button,
+      .connect {
+        display: inline-block;
+        background: #ffd60a;
+        border: 2px solid;
+        border-radius: 30px;
+        padding: 11px 18px;
+        margin: 12px 0;
+        text-decoration: none;
+      }
+      #prompt {
+        font-size: 16px;
+        max-width: 70ch;
+        border-left: 4px solid #ffd60a;
+        padding-left: 18px;
+        margin: 20px 0;
+      }
+      #copy {
+        border: 1px solid;
+      }
+      nav {
+        justify-content: start;
+        gap: 14px 28px;
+      }
+      #route {
+        font-size: 15px;
+        margin-top: 12px;
+      }
+      .stage {
+        padding: 38px 0;
+      }
+      .visits {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(235px, 100%), 1fr));
+        gap: 12px 24px;
+        margin: 18px 0;
+      }
+      .visits p {
+        margin: 0;
+        border-top: 2px solid #161610;
+        padding-top: 10px;
+        font-size: 16px;
+      }
+      .visits small {
+        display: block;
+        margin-bottom: 4px;
+        width: fit-content;
+        background: #ffd60a;
+        padding: 1px 6px;
+      }
     </style>
   </head>
   <body>
     <header><b>Dr. Canary</b><span>Offline exercise</span></header>
     <main>
+      <section class="case">
+        <small>Three visits to our own site</small>
+        <div class="visits">
+          <p>
+            <small>Dec 10 · Prices</small>All three prices matched their
+            schedules. <b>A for pricing.</b>
+          </p>
+          <p>
+            <small>Dec 11 · Setup</small>Our shopper reached setup.
+            <b>B for the journey. Zero new findings.</b>
+          </p>
+          <p>
+            <small>Dec 12 · Email</small>Even after following the email link,
+            the shopper couldn't find a delivery estimate.
+          </p>
+        </div>
+        <nav>
+          <a
+            class="connect"
+            href="https://www.drcanary.com/mcp/independent-verification/"
+            >Connect your agent →</a
+          >
+          <a href="https://www.drcanary.com/capabilities/birdfooding/#founder"
+            >See what our shopper discovered →</a
+          >
+        </nav>
+      </section>
       <div class="stage">
         <div>
-          <small>Playwright + Dr. Canary</small>
-          <h1>Playwright passed. <mark>Could the buyer decide?</mark></h1>
+          <small>Try the offline reconstruction</small>
+          <h1>When will I get my <mark>first report?</mark></h1>
           <p>
-            Choose a plan. Can you tell when your first report will arrive?
-            Switch versions to see what changed.
+            That question surfaced in the journey notes. Choose a plan, then
+            switch to After to try a possible fix.
           </p>
           <div role="group" aria-label="Page version" class="switch">
             <button id="before" aria-pressed="true">Before</button>
             <button id="after" aria-pressed="false">After</button>
           </div>
+          <button id="move" aria-pressed="false">
+            Move plan selection behind email
+          </button>
+          <p id="route" role="status">
+            The price test starts by choosing a plan.
+          </p>
         </div>
         <div class="screen">
           <div class="top">
-            <span>Example store / <span id="version">Before</span></span
+            <span>Simulated store / <span id="version">Before</span></span
             ><i></i>
           </div>
+          <section id="email" aria-labelledby="inbox" hidden>
+            <h2 id="inbox" tabindex="-1">Check your inbox</h2>
+            <p>
+              The old first step is gone. Follow the link to reach the plans. No
+              email is sent.
+            </p>
+            <button id="follow">Open simulated email link</button>
+          </section>
           <section id="plans" aria-labelledby="choose">
             <h2 id="choose" tabindex="-1">Choose a plan</h2>
             <div class="plan">
@@ -285,19 +397,48 @@
         </div>
       </div>
       <div class="results" aria-live="polite">
-        <small>What this example shows</small>
+        <small>Offline results · No live visit</small>
+        <div class="result">Original first step<b id="first">Available</b></div>
         <div class="result">Selected plan<b id="receipt">Choose a plan</b></div>
         <div class="result">Setup screen<b id="reached">Untested</b></div>
         <div class="result">Delivery estimate<b id="timing">Untested</b></div>
         <div class="result">Actual delivery<b>Untested</b></div>
       </div>
-      <nav>
-        <a href="https://www.drcanary.com/capabilities/birdfooding/#founder"
-          >Watch the two visits →</a
-        ><a href="https://www.drcanary.com/mcp/independent-verification/"
-          >Verify your release →</a
-        >
-      </nav>
+      <section class="case">
+        <h2>Keep the price test. Who follows the new path?</h2>
+        <p>
+          In Playwright, add the inbox step before choosing a plan. With Dr.
+          Canary, keep the shopper’s goal and access up to date. On each
+          scheduled visit the shopper navigates the live site, follows email
+          links and records where it gets stuck. Your agent can read the journey
+          and show you the screen.
+        </p>
+        <p>
+          <a href="https://www.drcanary.com/pricing/"
+            >Monitoring starts at $20 a month for one site</a
+          >. At ten runs that averages $2 per run. Test inquiry limits apply.
+        </p>
+        <nav>
+          <a
+            class="connect"
+            href="https://www.drcanary.com/mcp/independent-verification/"
+            >Connect your agent →</a
+          >
+          <a href="https://www.drcanary.com/mcp/check-your-work/"
+            >See the email visit →</a
+          >
+        </nav>
+        <h2>Ask your agent now</h2>
+        <p id="prompt">
+          Read the latest Dr. Canary pricing journey for [site]. Use existing
+          evidence only. What could a buyer decide before paying? Read the notes
+          even if there are zero findings. Show the last action and matching
+          screen. Mark gaps Untested. If access is missing, stop. Do not start a
+          visit or change settings.
+        </p>
+        <button id="copy">Copy prompt</button>
+        <p id="copied" role="status"></p>
+      </section>
       <footer>
         This fictional store illustrates a real buyer question. The delivery
         estimate is invented. No live check, purchase or account is involved.
@@ -314,13 +455,54 @@
           ? byId("selected").textContent
           : "Choose a plan";
         byId("reached").textContent = opened ? "Reached" : "Untested";
+        const shown =
+          byId("estimate").getClientRects().length > 0 &&
+          byId("estimate").textContent.trim().length > 0;
+        byId("first").textContent = byId("email").hidden
+          ? opened
+            ? "Completed"
+            : "Available"
+          : "Blocked by email";
         byId("timing").textContent = opened
-          ? after
+          ? shown
             ? "Shown"
             : "Missing"
           : "Untested";
-        byId("timing").classList.toggle("missing", opened && !after);
+        byId("timing").classList.toggle("missing", opened && !shown);
       }
+      byId("move").onclick = () => {
+        const moved = byId("move").getAttribute("aria-pressed") !== "true";
+        byId("move").setAttribute("aria-pressed", String(moved));
+        byId("move").textContent = moved
+          ? "Restore the original path"
+          : "Move plan selection behind email";
+        byId("email").hidden = !moved;
+        byId("plans").hidden = moved;
+        byId("setup").hidden = true;
+        byId("route").textContent = moved
+          ? "The old test can't choose a plan yet. Open the simulated email link to continue."
+          : "The price test starts by choosing a plan.";
+        refresh();
+      };
+      byId("follow").onclick = () => {
+        byId("email").hidden = true;
+        byId("plans").hidden = false;
+        byId("route").textContent =
+          "The new route takes an extra step. The same price check works from here.";
+        refresh();
+        byId("choose").focus();
+      };
+      byId("copy").onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(byId("prompt").textContent);
+          byId("copied").textContent = "Copied. Replace [site] before sending.";
+        } catch {
+          const selection = window.getSelection();
+          selection.selectAllChildren(byId("prompt"));
+          byId("copied").textContent =
+            "Copy the selected prompt and replace [site].";
+        }
+      };
       for (const id of ["before", "after"]) {
         byId(id).onclick = () => {
           for (const option of ["before", "after"])

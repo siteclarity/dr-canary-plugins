@@ -1,14 +1,47 @@
-# Playwright passed. Could the buyer decide?
+# All three prices were right. Would you buy?
 
-On December 10, Dr. Canary matched each of our three prices to the right schedule. Pricing earned an A. On December 11, we asked a shopper to decide whether to buy. The shopper reached setup without learning when the first report would arrive. The journey earned a B with zero new findings.
+**When will I get my first report?** Our shopper reached setup without an answer. We found the question in the journey notes, even though the visit had zero new findings.
 
-[Watch the recorded lesson](https://www.drcanary.com/capabilities/birdfooding/#founder) · [Read the verification guide](../../guides/verify-a-release.md)
+[Watch the shopper](https://www.drcanary.com/capabilities/birdfooding/#founder) · [Connect your agent](../../guides/verify-a-release.md#connect-your-agent)
 
-## Try it in a browser
+## Three visits to our own site
 
-Open [pricing.html](pricing.html) locally. Choose the monthly plan. Can a buyer say when the first report will arrive before deciding to pay? Switch to **After** and try again.
+| Dr. Canary visit | What the shopper learned | What stayed open |
+| --- | --- | --- |
+| [Dec 10 · Pricing](https://www.drcanary.com/capabilities/birdfooding/#founder) | All three prices matched the right schedules. Pricing earned an A. | How long does the buyer wait for the first result? |
+| [Dec 11 · Setup](https://www.drcanary.com/capabilities/birdfooding/#founder) | The shopper followed the offer into setup. The journey earned a B with zero new findings. | The journey notes flagged the missing delivery estimate. |
+| [Dec 12 · Email link](https://www.drcanary.com/mcp/check-your-work/) | The shopper followed the email link. The estimate was still missing. | The visit stopped before checkout. Actual delivery was untested. |
 
-This is a fictional, offline reconstruction of the question. The delivery estimate is invented for the exercise. The demo never contacts Dr. Canary, creates an account, sends an inquiry or starts a paid visit.
+These are summaries of our published visits. The Playwright exercise below came later.
+
+## Bring the journey into your coding chat
+
+[Connect Codex](https://www.drcanary.com/mcp/codex/) · [Claude Code](https://www.drcanary.com/mcp/claude-code/) · [Claude](https://www.drcanary.com/mcp/claude/) · [ChatGPT](https://www.drcanary.com/mcp/chatgpt/)
+
+```text
+Read the latest Dr. Canary pricing journey for [site]. Use existing
+evidence only. What could a buyer decide before paying? What was
+still unclear? Link the last action and screen that support your answer.
+Read the notes even if there are no findings. Mark gaps Untested.
+If no matching report is accessible, stop and explain why. Don't run
+a check or change settings.
+```
+
+Reading reports uses no allowance. [Verify a specific release](../../guides/verify-a-release.md) to distinguish what a shopper saw from what a particular deployment changed.
+
+## What happens when setup moves?
+
+Imagine the next redesign moves plan selection behind an email link. A test that clicks “Choose monthly” first now needs a different sequence, access to an inbox and a way back to the browser. Keep the price assertion in CI. It gives fast feedback on every build.
+
+With Monitoring, keep the buyer's goal and access current. Dr. Canary finds a route through the live site on each scheduled visit, handles the shopper's inbox and records the steps. Your agent can bring the latest captures back into the same conversation. If the link stalls, you can see where the visit ended. No selector or inbox script to maintain for that visit.
+
+After a fix, ask for a [focused recheck](https://www.drcanary.com/mcp/verify-a-fix/) for an eligible finding. For a question buried in the notes, propose another full journey. Get approval before starting either. You can also [compare analytics requests after consent choices](https://www.drcanary.com/capabilities/consent-testing/) and on a return visit.
+
+[Monitoring starts at $20 a month for one site](https://www.drcanary.com/pricing/). At ten runs in a month that averages **$2 per run**. The entry plan schedules a monthly visit. Test inquiries have a separate allowance that can limit rechecks.
+
+## Try the offline reconstruction
+
+Open [pricing.html](pricing.html) locally. Choose monthly, switch to **After**, then move the plan choice behind email. Try the old route again. The store, email step and proposed fix are simulations. The exercise makes no service calls and sends no email.
 
 ## Run the same exercise in Playwright
 
@@ -18,7 +51,7 @@ Use a project that already has Playwright Test and its Chromium browser. Copy [p
 ./node_modules/.bin/playwright test pricing.spec.cjs --project=chromium
 ```
 
-If your project uses a different name, substitute that name. The spec loads the fixture from disk. It exercises both versions and checks the expected difference, so all three tests should pass.
+If your project uses a different name, substitute that name. The spec loads the fixture from disk. It exercises both versions and checks the expected difference, so all four tests should pass.
 
 | Question | Before | After |
 | --- | --- | --- |
@@ -27,23 +60,8 @@ If your project uses a different name, substitute that name. The spec loads the 
 | Can the buyer see the delivery estimate there? | No | Yes |
 | Did anyone actually receive a report on time? | Untested | Untested |
 
-The first two tests check prices and navigation in each version. The third shows the missing estimate and verifies the change. In your own regression suite, keep the positive assertion against your actual promise. Change the estimate in the HTML alone to see the assertion fail.
+The first two tests check prices and navigation in each version. The third checks the example estimate on monthly setup. The fourth shows that the old first step is unavailable until the shopper opens the simulated email link. In your own regression suite, keep the positive assertion against your actual promise. Change the estimate in the HTML alone to see the assertion fail.
 
-## Give the independent shopper a goal
+Playwright Test can also cover email and run on a schedule when you supply the infrastructure and assertions. Playwright MCP lets an agent drive a browser interactively. This exercise uses Playwright Test.
 
-In the same conversation where your agent ran Playwright, try this with a connected Dr. Canary site.
-
-```text
-Look for a Dr. Canary visit that started after our pricing release.
-Could a new buyer choose a plan and tell what they would pay, how often
-the service runs and when the first result would arrive before paying?
-Read the journey notes alongside the findings. Show the last screen
-that answers each question. Mark gaps Untested. Use existing evidence
-only. Propose any new check separately and wait for my approval.
-```
-
-Playwright can run on a schedule, start with a clean browser and test email flows if you supply the setup and assertions. For known requirements, those tests give fast, repeatable feedback in CI. Playwright MCP also lets an agent drive a browser interactively. This example uses Playwright Test.
-
-Dr. Canary supplies a separate visitor, a saved customer goal, scheduled visits on Monitoring and a dated report your agent can read. Your team maintains the goal and access. Dr. Canary handles the browser path, captures and report. When a visitor exposes an unanswered question, turn it into a regression assertion and check the next live visit.
-
-[See both tools in one workflow](https://www.drcanary.com/mcp/playwright/) · [Compare monitoring plans](https://www.drcanary.com/pricing/)
+[See both tools in one workflow](https://www.drcanary.com/mcp/playwright/) · [Connect your agent and verify a release](../../guides/verify-a-release.md#connect-your-agent)

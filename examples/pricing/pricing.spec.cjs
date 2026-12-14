@@ -43,3 +43,25 @@ test("Only the revised setup answers the delivery question", async ({
   await page.getByRole("button", { name: "After", exact: true }).click();
   await expect(promise).toBeVisible();
 });
+
+test("A moved plan choice needs the email step before the same price check", async ({
+  page,
+}) => {
+  await page.goto(fixture);
+  const choose = page.getByRole("button", { name: "Choose monthly" });
+  await expect(choose).toBeVisible();
+  await page
+    .getByRole("button", { name: "Move plan selection behind email" })
+    .click();
+  await expect(choose).toHaveCount(0);
+  await expect(page.locator("#first")).toHaveText("Blocked by email");
+  await page.getByRole("button", { name: "Open simulated email link" }).click();
+  await choose.click();
+  await expect(page.locator("#selected")).toHaveText("Monthly · $20/mo");
+  await expect(page.locator("#timing")).toHaveText("Missing");
+  await page.getByRole("button", { name: "After", exact: true }).click();
+  await expect(page.locator("#timing")).toHaveText("Shown");
+  await page.getByRole("button", { name: "Restore the original path" }).click();
+  await expect(choose).toBeVisible();
+  await expect(page.locator("#timing")).toHaveText("Untested");
+});

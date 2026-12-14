@@ -4,9 +4,11 @@ Dr. Canary plugins for AI assistants, published by SCAI LLC.
 
 ## How do I independently verify what you just built?
 
-A pricing test passed. A buyer still couldn’t tell when the first report would arrive.
+**Playwright checks what you thought to test. Dr. Canary helps you discover what you forgot to ask.**
 
-[Use the verification guide](guides/verify-a-release.md) · [Try the Playwright example](examples/pricing/README.md) · [Watch the two visits](https://www.drcanary.com/capabilities/birdfooding/#founder)
+All three prices were right. Our shopper got as far as setup and still had one question. **When will I get my first report?** The findings list showed zero new issues. The answer was missing from the site, and the clue was in the journey notes.
+
+[Connect your agent](guides/verify-a-release.md#connect-your-agent) · [See what our shopper discovered](examples/pricing/README.md) · [Watch the visits](https://www.drcanary.com/capabilities/birdfooding/#founder)
 
 ## Plugins
 
