@@ -12,7 +12,7 @@
 | [Dec 11 · Setup](https://www.drcanary.com/capabilities/birdfooding/#founder) | The shopper followed the offer into setup. The journey earned a B with zero new findings. | The journey notes flagged the missing delivery estimate. |
 | [Dec 12 · Email link](https://www.drcanary.com/mcp/check-your-work/) | The shopper followed the email link. The estimate was still missing. | The visit stopped before checkout. Actual delivery was untested. |
 
-These are summaries of our published visits. The Playwright exercise below came later.
+The first two links open the same two-visit recap. The third opens our published email walkthrough. These summaries leave out the private reports and captures. The Playwright exercise below came later.
 
 ## Bring the journey into your coding chat
 
@@ -37,7 +37,7 @@ With Monitoring, keep the buyer's goal and access current. Dr. Canary finds a ro
 
 After a fix, ask for a [focused recheck](https://www.drcanary.com/mcp/verify-a-fix/) for an eligible finding. For a question buried in the notes, propose another full journey. Get approval before starting either. You can also [compare analytics requests after consent choices](https://www.drcanary.com/capabilities/consent-testing/) and on a return visit.
 
-[Monitoring starts at $20 a month for one site](https://www.drcanary.com/pricing/). At ten runs in a month that averages **$2 per run**. The entry plan schedules a monthly visit. Test inquiries have a separate allowance that can limit rechecks.
+[Monitoring starts at $20 a month for one site](https://www.drcanary.com/pricing/). The entry plan schedules one monthly visit. If that visit and nine on-demand rechecks run in the same month, the average is **$2 per run**. That example assumes eligible rechecks and enough remaining test inquiries. [Check the allowance before planning repeat visits](https://www.drcanary.com/mcp/check-your-work/).
 
 ## Try the offline reconstruction
 
@@ -51,7 +51,7 @@ Use a project that already has Playwright Test and its Chromium browser. Copy [p
 ./node_modules/.bin/playwright test pricing.spec.cjs --project=chromium
 ```
 
-If your project uses a different name, substitute that name. The spec loads the fixture from disk. It exercises both versions and checks the expected difference, so all four tests should pass.
+If your project uses a different name, substitute that name. The spec loads the fixture from disk. It exercises both versions and checks the expected difference, so all five tests should pass.
 
 | Question | Before | After |
 | --- | --- | --- |
@@ -60,7 +60,7 @@ If your project uses a different name, substitute that name. The spec loads the 
 | Can the buyer see the delivery estimate there? | No | Yes |
 | Did anyone actually receive a report on time? | Untested | Untested |
 
-The first two tests check prices and navigation in each version. The third checks the example estimate on monthly setup. The fourth shows that the old first step is unavailable until the shopper opens the simulated email link. In your own regression suite, keep the positive assertion against your actual promise. Change the estimate in the HTML alone to see the assertion fail.
+The first two tests check prices and navigation in each version. The third checks the example estimate on monthly setup. The fourth shows that the old first step is unavailable until the shopper opens the simulated email link. In your own regression suite, keep the positive assertion against your actual promise. The fifth checks that you can copy the prompt manually if the browser blocks clipboard access. Change the estimate in the HTML alone to see the assertion fail.
 
 Playwright Test can also cover email and run on a schedule when you supply the infrastructure and assertions. Playwright MCP lets an agent drive a browser interactively. This exercise uses Playwright Test.
 

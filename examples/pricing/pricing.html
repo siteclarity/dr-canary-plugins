@@ -416,7 +416,9 @@
         <p>
           <a href="https://www.drcanary.com/pricing/"
             >Monitoring starts at $20 a month for one site</a
-          >. At ten runs that averages $2 per run. Test inquiry limits apply.
+          >. The entry plan schedules one monthly visit. If you also run nine
+          eligible rechecks that month, the average is $2 per run. Rechecks
+          depend on your remaining test inquiry allowance.
         </p>
         <nav>
           <a
@@ -425,9 +427,15 @@
             >Connect your agent →</a
           >
           <a href="https://www.drcanary.com/mcp/check-your-work/"
-            >See the email visit →</a
+            >Read the email walkthrough →</a
           >
         </nav>
+        <p>
+          Connect <a href="https://www.drcanary.com/mcp/codex/">Codex</a> ·
+          <a href="https://www.drcanary.com/mcp/claude-code/">Claude Code</a> ·
+          <a href="https://www.drcanary.com/mcp/claude/">Claude</a> ·
+          <a href="https://www.drcanary.com/mcp/chatgpt/">ChatGPT</a>
+        </p>
         <h2>Ask your agent now</h2>
         <p id="prompt">
           Read the latest Dr. Canary pricing journey for [site]. Use existing
@@ -492,9 +500,12 @@
         refresh();
         byId("choose").focus();
       };
+      byId("prompt").textContent = byId("prompt")
+        .textContent.trim()
+        .replace(/\s+/g, " ");
       byId("copy").onclick = async () => {
         try {
-          await navigator.clipboard.writeText(byId("prompt").textContent);
+          await navigator.clipboard.writeText(byId("prompt").innerText);
           byId("copied").textContent = "Copied. Replace [site] before sending.";
         } catch {
           const selection = window.getSelection();

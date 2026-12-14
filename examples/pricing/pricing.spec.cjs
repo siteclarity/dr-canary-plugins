@@ -65,3 +65,19 @@ test("A moved plan choice needs the email step before the same price check", asy
   await expect(choose).toBeVisible();
   await expect(page.locator("#timing")).toHaveText("Untested");
 });
+
+test("The prompt remains selectable when clipboard access is unavailable", async ({
+  page,
+}) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(navigator, "clipboard", { value: undefined }),
+  );
+  await page.goto(fixture);
+  await page.getByRole("button", { name: "Copy prompt" }).click();
+  await expect(page.locator("#copied")).toContainText(
+    "Copy the selected prompt",
+  );
+  const selected = await page.evaluate(() => window.getSelection().toString());
+  expect(selected).toEqual(await page.locator("#prompt").innerText());
+  expect(selected).toContain("Do not start a visit");
+});
