@@ -8,7 +8,7 @@ Dr. Canary plugins for AI assistants, published by SCAI LLC.
 
 All three prices were right. Our shopper got as far as setup and still had one question. **When will I get my first report?** The findings list showed zero new issues. The answer was missing from the site, and the clue was in the journey notes.
 
-[Connect your agent](guides/verify-a-release.md#connect-your-agent) · [See what our shopper discovered](examples/pricing/README.md) · [Watch the visits](https://www.drcanary.com/capabilities/birdfooding/#founder)
+[Connect your agent](guides/verify-a-release.md#connect-your-agent) · [See what our shopper discovered](https://www.drcanary.com/mcp/independent-verification/) · [Watch the visits](https://www.drcanary.com/capabilities/birdfooding/#founder)
 
 ## Plugins
 

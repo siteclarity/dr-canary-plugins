@@ -2,7 +2,7 @@
 
 Ask for the last thing a customer could actually do. On our own site a shopper could choose a plan, enter an email and follow the link. They still couldn't tell when the first report would arrive. Reading only the findings would have missed it.
 
-[See the three visits](../examples/pricing/README.md) · [Watch the shopper reach setup](https://www.drcanary.com/capabilities/birdfooding/#founder)
+[See the verification walkthrough](https://www.drcanary.com/mcp/independent-verification/) · [Watch the shopper reach setup](https://www.drcanary.com/capabilities/birdfooding/#founder)
 
 ## Connect your agent
 
