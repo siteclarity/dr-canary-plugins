@@ -1,6 +1,6 @@
 {
   "name": "dr-canary",
-  "displayName": "Dr. Canary",
+  "displayName": "Dr. Canary Customer Journey QA",
   "version": "0.0.2",
   "description": "Send a secret shopper through your live site. Dr. Canary signs up, fills out your forms and reads the emails and texts that come back, then hands Claude what got in the way, with the screens and a brief for the fix.",
   "icon": "./assets/icon.png",
