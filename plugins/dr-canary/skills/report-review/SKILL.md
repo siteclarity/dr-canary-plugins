@@ -1,6 +1,6 @@
 ---
 name: report-review
-description: Review Dr. Canary evidence for connected websites and web apps to find bugs, explain UX or onboarding friction, compare mobile and desktop behavior, prepare a developer fix brief, review lead replies or consent findings, or verify a fix against recorded checks. Use existing evidence; use site-test for a new check or saved change.
+description: See what got in your customers' way, with the screens to show it, and get a brief for the fix. Use for existing Dr. Canary evidence on connected websites and web apps to find bugs, explain UX or onboarding friction, compare mobile and desktop behavior, review lead replies or consent findings, or verify a fix against recorded checks. Use site-test for a new check or saved change.
 ---
 
 # Find bugs and verify fixes with evidence

@@ -1,6 +1,6 @@
 ---
 name: site-test
-description: Plan or request a Dr. Canary check of a connected website or web app, check a customer journey after a release, save a focused signup, form, checkout or consent task, or change a saved shopper or its schedule. Use for a new supported check or a saved monitoring change; use report-review to interpret existing evidence.
+description: Send a secret shopper through signup, a form or checkout on your live site, before or after a fix. Use to plan or request a Dr. Canary check of a connected website or web app, check a customer journey after a release, save a focused signup, form, checkout or consent task, or change a saved shopper or its schedule. Use report-review to interpret existing evidence.
 ---
 
 # Plan and run a customer journey check
