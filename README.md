@@ -44,7 +44,7 @@ plugins/dr-canary/
   .claude-plugin/plugin.json      Plugin manifest
   .mcp.json                       Hosted MCP server reference
   README.md                       Plugin guide and directory listing text
-  assets/icon.png                 Plugin icon
+  .claude-plugin/icon.png         Plugin icon
   skills/report-review/           Skill and its reference notes
   skills/site-test/               Skill and its reference notes
 ```
