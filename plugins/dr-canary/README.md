@@ -1,4 +1,4 @@
-# Dr. Canary Customer Journey QA
+# Dr. Canary
 
 ![Dr. Canary, a yellow bird in a white coat holding a tablet](assets/dr-canary.png)
 
