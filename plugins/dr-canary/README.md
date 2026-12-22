@@ -1,7 +1,5 @@
 # Dr. Canary Customer Journey QA
 
-![Dr. Canary, a yellow bird in a white coat holding a tablet](assets/dr-canary.png)
-
 ## A little bird told Claude where your customers get stuck.
 
 Dr. Canary is a secret shopper for websites and web products. It arrives like a new customer: no saved login, no script, no idea how you meant it to work. It signs up, reads the verification email, works through setup and tries the first task. Then Claude reads its report and helps you fix what it found.
